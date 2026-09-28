@@ -27,13 +27,16 @@
   * {
     @apply border-border;
   }
+
   html {
     scroll-behavior: smooth;
   }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
     /* leave native cursor — custom dot is additive */
   }
+
   ::selection {
     background-color: #c8f03a;
     color: #0a0a0a;
@@ -41,6 +44,7 @@
 }
 
 @layer utilities {
+
   /* Subtle technical grid background pattern */
   .grid-bg {
     background-image:
@@ -48,6 +52,7 @@
       linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     background-size: 48px 48px;
   }
+
   .grid-bg-fade {
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);
     mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);

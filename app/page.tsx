@@ -1,64 +1,39 @@
-import { Navbar } from "@/components/navbar";
-import { Hero } from "@/components/hero";
-import { Stats } from "@/components/stats";
-import { Experience } from "@/components/experience";
-import { Skills } from "@/components/skills";
-import { About } from "@/components/about";
-import { BeyondCode } from "@/components/beyond-code";
-import { Contact } from "@/components/contact";
-import { Footer } from "@/components/footer";
-import { ProjectCard } from "@/components/project-card";
-import { Reveal } from "@/components/reveal";
-import { projects } from "@/lib/projects";
-
 export default function Home() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Stats />
-
-        {/* Section 4 — Projects */}
-        <section id="work" className="container scroll-mt-20 py-24 md:py-32">
-          <Reveal>
-            <p className="font-mono text-sm text-accent">{"// selected work"}</p>
-            <h2 className="mt-3 max-w-2xl font-heading text-4xl font-bold tracking-tight md:text-5xl">
-              Things I&apos;ve actually built.
-            </h2>
-          </Reveal>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {projects.map((project, i) => (
-              <Reveal key={project.slug} delay={(i % 2) * 0.1}>
-                <ProjectCard project={project} index={i} />
-              </Reveal>
-            ))}
-
-            {/* Coming soon placeholder — fills the trailing grid cell */}
-            <Reveal delay={0.1}>
-              <div className="flex h-full min-h-[260px] flex-col items-center justify-center rounded-lg border border-dashed border-border p-8 text-center">
-                <p className="font-mono text-sm text-accent">
-                  {"// coming soon"}
-                </p>
-                <p className="mt-3 font-heading text-2xl font-semibold tracking-tight text-foreground">
-                  More builds in progress.
-                </p>
-                <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                  Always making something. The next one lands here.
-                </p>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <Experience />
-        <Skills />
-        <About />
-        <BeyondCode />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <main className="flex min-h-screen flex-col items-center justify-center p-6 bg-background">
+      <div className="flex max-w-md flex-col items-center space-y-6 text-center">
+        <div className="rounded-full bg-accent/10 p-6">
+          <svg
+            className="h-12 w-12 text-accent"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+            />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+        </div>
+        <h1 className="font-heading text-4xl font-bold tracking-tight md:text-5xl text-foreground">
+          Under Construction
+        </h1>
+        <p className="font-mono text-sm text-accent">
+          {"// coming soon"}
+        </p>
+        <p className="text-lg leading-relaxed text-muted-foreground">
+          I&apos;m currently reworking my portfolio. Please check back later to see the updates!
+        </p>
+      </div>
+    </main>
   );
 }
