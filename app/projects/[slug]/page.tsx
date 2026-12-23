@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -9,7 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { ProjectMedia } from "@/components/project-media";
 import { Reveal } from "@/components/reveal";
 import { Footer } from "@/components/footer";
-import { projects, getProject, getNextProject } from "@/lib/projects";
+import { projects, getProject } from "@/lib/projects";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -22,9 +21,14 @@ export function generateMetadata({
 }): Metadata {
   const project = getProject(params.slug);
   if (!project) return { title: "Project not found" };
+  const title = `${project.title} — Amit Rajegaonkar`;
+  const description = project.description;
+  const images = [project.images[0]];
   return {
-    title: `${project.title} — Amit Rajegaonkar`,
-    description: project.description,
+    title,
+    description,
+    openGraph: { title, description, images, url: `/projects/${project.slug}`, type: "article" },
+    twitter: { title, description, images, card: "summary_large_image" },
   };
 }
 
@@ -36,7 +40,9 @@ export default function ProjectPage({
   const project = getProject(params.slug);
   if (!project) notFound();
 
-  const next = getNextProject(project.slug);
+  const index = projects.indexOf(project);
+  const previous = projects[(index + projects.length - 1) % projects.length];
+  const next = projects[(index + 1) % projects.length];
 
   const meta = [
     { label: "Status", value: project.status },
@@ -49,23 +55,26 @@ export default function ProjectPage({
       <main className="container max-w-5xl py-12 md:py-20">
         {/* Back button */}
         <Button asChild variant="ghost" size="sm">
-          <Link href="/#work">
+          <a href="/projects">
             <ArrowLeft className="h-4 w-4" />
-            Back to work
-          </Link>
+            All projects
+          </a>
         </Button>
 
         {/* Hero block */}
-        <Reveal className="mt-10">
+        <div className="mt-10">
           <p className="font-mono text-sm text-muted-foreground">
             {"// "}
             {project.slug}
           </p>
-          <h1 className="mt-3 font-heading text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
+          <h1 className="mt-3 font-heading text-[clamp(1.375rem,6.6vw,2.25rem)] font-extrabold leading-tight tracking-tight md:text-5xl lg:text-6xl">
             {project.title}
           </h1>
           <p className="mt-4 font-mono text-base text-accent md:text-lg">
             {project.outcome}
+          </p>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            {project.description}
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {project.stack.map((s) => (
@@ -74,19 +83,21 @@ export default function ProjectPage({
               </Badge>
             ))}
           </div>
-        </Reveal>
+        </div>
 
         {/* Image gallery + demo videos (click to zoom into focus) */}
-        <Reveal className="mt-12">
+        <div className="mt-12">
           <ProjectMedia
             images={project.images}
+            descriptions={project.imageDescriptions}
+            containImages={!!project.screenshotLayout}
             videos={project.videos}
             title={project.title}
           />
-        </Reveal>
+        </div>
 
         {/* Two column content */}
-        <div className="mt-16 grid gap-12 md:grid-cols-[1fr_320px] md:gap-12">
+        <div className="mt-16 grid gap-12 md:grid-cols-[minmax(0,1fr)_260px] lg:grid-cols-[1fr_320px] md:gap-12">
           <Reveal className="space-y-10">
             <div>
               <h2 className="font-mono text-sm uppercase tracking-wider text-accent">
@@ -97,10 +108,19 @@ export default function ProjectPage({
 
             <div>
               <h2 className="font-mono text-sm uppercase tracking-wider text-accent">
-                What I Built
+                {project.slug === "mp-police" ? "My contribution" : "What I Built"}
               </h2>
               <Paragraphs text={project.whatIBuilt} />
             </div>
+
+            {project.architecture && (
+              <div>
+                <h2 className="font-mono text-sm uppercase tracking-wider text-accent">
+                  Architecture &amp; privacy
+                </h2>
+                <Paragraphs text={project.architecture} />
+              </div>
+            )}
 
             <div>
               <h2 className="font-mono text-sm uppercase tracking-wider text-accent">
@@ -126,6 +146,11 @@ export default function ProjectPage({
                     </div>
                   ))}
 
+                  {project.github && (
+                    <a href={project.github} className="block font-mono text-sm text-accent hover:underline">
+                      {project.github.includes("github.com") ? "View source on GitHub" : "Visit product site"} ↗
+                    </a>
+                  )}
                   <Separator />
 
                   <div>
@@ -150,27 +175,22 @@ export default function ProjectPage({
           </Reveal>
         </div>
 
-        {/* Next project */}
-        <Reveal className="mt-20">
-          <Link href={`/projects/${next.slug}`} className="group block">
-            <Card className="transition-colors duration-300 group-hover:border-accent/60">
-              <CardContent className="flex flex-col gap-2 p-8 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                    Next project
-                  </p>
-                  <p className="mt-2 font-heading text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent">
-                    {next.title}
-                  </p>
-                  <p className="mt-1 font-mono text-sm text-accent">
-                    {next.outcome}
-                  </p>
-                </div>
-                <ArrowRight className="h-6 w-6 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-accent" />
-              </CardContent>
-            </Card>
-          </Link>
-        </Reveal>
+        <nav aria-label="Project navigation" className="mt-20 grid gap-4 sm:grid-cols-2">
+          {[previous, next].map((item, i) => {
+            const Arrow = i === 0 ? ArrowLeft : ArrowRight;
+            return (
+              <a key={item.slug} href={`/projects/${item.slug}`} className="group">
+                <Card className="h-full p-6 transition-colors group-hover:border-accent/60">
+                  <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent">
+                    <Arrow className="h-4 w-4" />
+                    {i === 0 ? "Previous" : "Next"} project
+                  </span>
+                  <p className="mt-2 font-heading text-xl font-semibold">{item.title}</p>
+                </Card>
+              </a>
+            );
+          })}
+        </nav>
       </main>
       <Footer />
     </>

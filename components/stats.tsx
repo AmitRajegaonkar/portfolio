@@ -5,6 +5,7 @@ import {
   animate,
   motion,
   useInView,
+  useReducedMotion,
 } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -18,10 +19,9 @@ interface Stat {
 }
 
 const stats: Stat[] = [
-  { value: "22+", label: "Orders Shipped", target: 22, suffix: "+" },
-  { value: "3", label: "Live Deployments", target: 3 },
-  { value: "126K+", label: "Content Views", target: 126, suffix: "K+" },
-  { value: "2024", label: "SIH National Winner", target: null },
+  { value: "30+", label: "Paid Orders Fulfilled", target: 30, suffix: "+" },
+  { value: "126K+", label: "Total Content Views", target: 126, suffix: "K+" },
+  { value: "2024", label: "Smart India Hackathon National Winner", target: null },
 ];
 
 function CountUp({
@@ -35,12 +35,12 @@ function CountUp({
   suffix?: string;
   play: boolean;
 }) {
-  const [val, setVal] = useState(0);
+  const [val, setVal] = useState(target);
 
   useEffect(() => {
     if (!play) return;
     const controls = animate(0, target, {
-      duration: 1.4,
+      duration: 0.75,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (v) => setVal(Math.round(v)),
     });
@@ -50,7 +50,7 @@ function CountUp({
   return (
     <span>
       {prefix}
-      {val}
+      {play ? val : target}
       {suffix}
     </span>
   );
@@ -58,20 +58,21 @@ function CountUp({
 
 export function Stats() {
   const ref = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
     <section className="border-y border-border bg-[#070707]">
       <div ref={ref} className="container py-12">
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-3">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{
-                duration: 0.5,
-                delay: i * 0.1,
+                duration: 0.32,
+                delay: i * 0.045,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
@@ -83,7 +84,7 @@ export function Stats() {
                         target={s.target}
                         suffix={s.suffix}
                         prefix={s.prefix}
-                        play={inView}
+                        play={inView && !reduceMotion}
                       />
                     ) : (
                       s.value

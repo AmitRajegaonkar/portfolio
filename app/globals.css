@@ -20,6 +20,7 @@
     --input: 0 0% 16%;
     --ring: 75 86% 58%;
     --radius: 0.4rem;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
 }
 
@@ -64,4 +65,78 @@
   .cursor-dot {
     display: none !important;
   }
+}
+
+:focus-visible {
+  outline: 2px solid #c8f03a;
+  outline-offset: 3px;
+}
+
+h1, h2, h3, h4 {
+  overflow-wrap: anywhere;
+  font-family: var(--font-heading), var(--font-inter), sans-serif;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 1rem 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 200ms var(--ease-out);
+}
+
+.nav-link[aria-current]::after { transform: scaleX(1); }
+
+.pressable {
+  transition: transform 160ms var(--ease-out), background-color 150ms,
+    border-color 150ms, color 150ms;
+}
+
+.project-card {
+  transition: transform 220ms var(--ease-out), border-color 180ms;
+}
+
+.project-card:focus-within { border-color: #c8f03a; }
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover { border-color: rgb(200 240 58 / 60%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-enter {
+    from { opacity: 0.8; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-copy > *, .hero-portrait {
+    animation: hero-enter 360ms var(--ease-out) backwards;
+  }
+  .hero-copy > :nth-child(2) { animation-delay: 40ms; }
+  .hero-copy > :nth-child(3), .hero-portrait { animation-delay: 80ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 120ms; }
+
+  .pressable:active:not(:disabled) {
+    transform: scale(0.97);
+    transition-duration: 80ms;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-card:hover { transform: translateY(-3px); }
+    .project-card:active { transform: translateY(0); }
+    .project-arrow, .media-zoom { transition: transform 240ms var(--ease-out); }
+    .project-card:hover .project-arrow { transform: translateX(4px); }
+    .group:hover .media-zoom { transform: scale(1.035); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot { display: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  main [style*="opacity"] { opacity: 1 !important; transform: none !important; }
 }

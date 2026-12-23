@@ -6,7 +6,7 @@ export function Footer() {
           {"// Amit Rajegaonkar · 2026"}
         </p>
         <p className="font-mono text-xs text-muted-foreground">
-          Built by a builder, not a template.
+          Backend · Applied AI · System design · Product engineering
         </p>
       </div>
     </footer>

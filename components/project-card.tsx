@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight, Github, Globe } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -25,12 +24,15 @@ export function ProjectCard({
   return (
     // `relative` + a stretched overlay link keeps the whole card clickable
     // while letting the repo/live icon sit on top as its own separate link.
-    <Card className="group relative flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-accent/60">
+    <Card className={`project-card group relative flex h-full flex-col overflow-hidden ${project.featured ? "border-accent/40" : ""}`}>
       <PlaceholderImage
         src={project.images[0]}
-        alt={project.title}
+        alt={project.imageDescriptions?.[0] ?? project.title}
         label={project.title}
-        className="aspect-[16/10] w-full rounded-none border-0 border-b border-border"
+        className={`aspect-video w-full rounded-none border-0 border-b border-border ${
+          project.screenshotLayout === "dashboard" ? "[&_img]:object-top" :
+          project.screenshotLayout === "landscape" ? "[&_img]:object-contain" : ""
+        }`}
       />
 
       {/* Repo / live-site icon — sits above the stretched link (z-20) */}
@@ -48,32 +50,34 @@ export function ProjectCard({
       ) : null}
 
       <CardContent className="flex flex-1 flex-col p-6">
-        <span className="font-mono text-xs text-muted-foreground">{num} /</span>
-        <h3 className="mt-2 font-heading text-2xl font-semibold tracking-tight">
+        <span className="font-mono text-xs text-accent">{num} / {project.featured ? "Featured" : project.status}</span>
+        <h3 className="mt-2 font-heading text-xl sm:text-2xl font-semibold tracking-tight">
           {project.title}
         </h3>
-        <p className="mt-2 font-mono text-sm text-accent">{project.outcome}</p>
+        {project.featured && (
+          <p className="mt-2 font-mono text-sm text-accent">{project.outcome}</p>
+        )}
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           {project.description}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          {project.stack.map((s) => (
+        <div className="mt-4 mb-6 flex flex-wrap gap-2">
+          {project.stack.slice(0, 4).map((s) => (
             <Badge key={s}>{s}</Badge>
           ))}
         </div>
 
-        <span className="mt-6 inline-flex items-center gap-1 font-mono text-sm text-foreground transition-colors group-hover:text-accent">
-          View Project
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        <span className="mt-auto inline-flex items-center gap-1 font-mono text-sm text-foreground transition-colors group-hover:text-accent">
+          View case study
+          <ArrowRight className="h-4 w-4 project-arrow" />
         </span>
       </CardContent>
 
       {/* Stretched link: makes the entire card navigate to the detail page. */}
-      <Link
+      <a
         href={`/projects/${project.slug}`}
         aria-label={`View ${project.title}`}
-        className="absolute inset-0 z-10"
+        className="absolute inset-0 z-10 focus-visible:outline-offset-[-3px]"
       />
     </Card>
   );

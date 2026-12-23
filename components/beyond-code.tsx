@@ -109,8 +109,8 @@ export function BeyondCode() {
                 src={m.src}
                 alt={m.title}
                 label={m.title}
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                className="aspect-[4/3] w-full rounded-none border-0 transition-transform duration-500 group-hover:scale-105"
+                sizes="(min-width: 1200px) 276px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                className="aspect-[4/3] w-full rounded-none border-0 media-zoom"
               />
               {/* Caption overlay */}
               <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3 pt-8">
@@ -130,7 +130,7 @@ export function BeyondCode() {
             className="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm md:p-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.14 } }}
             transition={{ duration: 0.2 }}
             onClick={close}
           >
@@ -171,12 +171,11 @@ export function BeyondCode() {
             </span>
 
             <motion.figure
-              key={index}
               className="relative w-full max-w-4xl"
-              initial={{ scale: 0.92, opacity: 0, y: 10 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.96, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 260, damping: 26 }}
+              initial={{ scale: 0.975, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.985, opacity: 0, transition: { duration: 0.14 } }}
+              transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

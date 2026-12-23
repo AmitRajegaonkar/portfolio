@@ -1,39 +1,94 @@
+import { Navbar } from "@/components/navbar";
+import { Hero } from "@/components/hero";
+import { Stats } from "@/components/stats";
+import { Experience } from "@/components/experience";
+import { Skills } from "@/components/skills";
+import { About } from "@/components/about";
+import { BeyondCode } from "@/components/beyond-code";
+import { Contact } from "@/components/contact";
+import { Footer } from "@/components/footer";
+import { ProjectCard } from "@/components/project-card";
+import { Reveal } from "@/components/reveal";
+import { projects } from "@/lib/projects";
+import { Button } from "@/components/ui/button";
+import { PlaceholderImage } from "@/components/placeholder-image";
+import { ArrowRight } from "lucide-react";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-6 bg-background">
-      <div className="flex max-w-md flex-col items-center space-y-6 text-center">
-        <div className="rounded-full bg-accent/10 p-6">
-          <svg
-            className="h-12 w-12 text-accent"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-            />
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-            />
-          </svg>
-        </div>
-        <h1 className="font-heading text-4xl font-bold tracking-tight md:text-5xl text-foreground">
-          Under Construction
-        </h1>
-        <p className="font-mono text-sm text-accent">
-          {"// coming soon"}
-        </p>
-        <p className="text-lg leading-relaxed text-muted-foreground">
-          I&apos;m currently reworking my portfolio. Please check back later to see the updates!
-        </p>
-      </div>
-    </main>
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <Stats />
+
+        {/* Section 4 — Projects */}
+        <section id="work" className="container scroll-mt-20 py-24 md:py-32">
+          <Reveal>
+            <p className="font-mono text-sm text-accent">{"// selected work"}</p>
+            <h2 className="mt-3 max-w-2xl font-heading text-4xl font-bold tracking-tight md:text-5xl">
+              Things I&apos;ve actually built.
+            </h2>
+          </Reveal>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {projects.slice(0, 2).map((project, i) => (
+              <ProjectCard key={project.slug} project={project} index={i} />
+            ))}
+          </div>
+
+          <div className="relative mt-6">
+            <div className="grid grid-cols-2 gap-3 overflow-hidden [mask-image:linear-gradient(to_bottom,black_35%,transparent_100%)] md:gap-6">
+              {projects.slice(2, 4).map((project) => (
+                <a key={project.slug} href={`/projects/${project.slug}`} className="project-card overflow-hidden rounded-lg border border-border bg-card focus-visible:-outline-offset-4">
+                  <h3 className="px-3 py-3 font-heading text-sm font-semibold md:px-6 md:text-xl">{project.title}</h3>
+                  <PlaceholderImage src={project.images[0]} alt={project.imageDescriptions?.[0] ?? project.title} sizes="(min-width: 1200px) 564px, calc(50vw - 30px)" className="h-24 rounded-none border-0 md:h-48 [&_img]:object-top" />
+                </a>
+              ))}
+            </div>
+            <div className="relative -mt-6 flex justify-center">
+              <Button asChild size="lg">
+                <a href="/projects">View all {projects.length} projects <ArrowRight className="h-4 w-4" /></a>
+              </Button>
+            </div>
+          </div>
+
+          <Reveal className="mt-16 border-t border-border pt-8">
+            <h3 className="font-mono text-sm uppercase tracking-wider text-accent">
+              Currently exploring
+            </h3>
+            <div className="mt-6 grid gap-8 text-sm leading-relaxed text-muted-foreground md:grid-cols-2">
+              <div>
+                <p className="font-mono text-xs">01 / Planned</p>
+                <h4 className="my-2 font-heading text-xl text-foreground">Bloky MCP integration</h4>
+                <p>I plan to expose the companion app’s device settings as MCP tools so an assistant could inspect and update supported configurations from a prompt.</p>
+              </div>
+              <div>
+                <p className="font-mono text-xs">02 / Planned</p>
+                <h4 className="my-2 font-heading text-xl text-foreground">LifeLog memory search</h4>
+                <p>I plan to transcribe saved videos locally, then use a RAG pipeline to answer questions about past experiences with links back to the original clips. This is not implemented yet.</p>
+              </div>
+              <div>
+                <p className="font-mono text-xs">03 / Concept</p>
+                <h4 className="my-2 font-heading text-xl text-foreground">Telegram AI agent gateway</h4>
+                <p>I’m exploring how a single Telegram chat could securely route requests to agents running locally, in the cloud or inside an IDE.</p>
+              </div>
+              <div>
+                <p className="font-mono text-xs">04 / Concept</p>
+                <h4 className="my-2 font-heading text-xl text-foreground">Short notes</h4>
+                <p>I’m thinking of adding a space to this portfolio for bite-sized thoughts, lessons and things I’m learning as I build.</p>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+
+        <Experience />
+        <Skills />
+        <About />
+        <BeyondCode />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }

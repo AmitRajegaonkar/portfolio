@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Space_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Cursor } from "@/components/cursor";
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "../public/inter-latin.woff2",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
 });
@@ -17,9 +17,11 @@ const heading = localFont({
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const spaceMono = localFont({
+  src: [
+    { path: "../public/space-mono-regular.woff2", weight: "400" },
+    { path: "../public/space-mono-bold.woff2", weight: "700" },
+  ],
   variable: "--font-space-mono",
   display: "swap",
 });
@@ -34,32 +36,38 @@ const siteUrl =
     ? "https://amitbuilds.works"
     : "http://localhost:3000");
 
+const title = "Amit Rajegaonkar — AI Software Engineer";
+const description =
+  "Mumbai-based AI software engineer and founder of Amarklab. Explore my work in Python backend development, system design, local AI and product engineering.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Amit Rajegaonkar — Hardware + Software Builder",
-  description:
-    "Embedded hardware and IoT engineer. Face recognition for MP Police, a live RFID system, and a macropad with paying customers. I build hardware that ships.",
+  title,
+  description,
   keywords: [
     "Amit Rajegaonkar",
-    "embedded engineer",
+    "backend development",
+    "system design",
+    "Python",
+    "local AI",
+    "applied AI",
+    "computer vision",
+    "product engineering",
     "IoT",
-    "hardware",
-    "ESP32",
-    "RP2040",
-    "firmware",
-    "PCB design",
   ],
   authors: [{ name: "Amit Rajegaonkar" }],
   openGraph: {
-    title: "Amit Rajegaonkar — Hardware + Software Builder",
-    description: "I build hardware that ships.",
+    title,
+    description,
     type: "website",
     url: siteUrl,
+    images: ["/imgs/amit.png"],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Amit Rajegaonkar — Hardware + Software Builder",
-    description: "I build hardware that ships.",
+    card: "summary",
+    images: ["/imgs/amit.png"],
+    title,
+    description,
   },
 };
 
@@ -73,6 +81,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${heading.variable} ${spaceMono.variable}`}
       >
+        <noscript><style>{`main [style*="opacity"] {opacity:1!important;transform:none!important}`}</style></noscript>
         <Cursor />
         {children}
       </body>

@@ -31,7 +31,7 @@ export function PlaceholderImage({
   label,
   className,
   priority,
-  sizes = "(max-width: 768px) 100vw, 50vw",
+  sizes = "(min-width: 1200px) 564px, (min-width: 768px) calc(50vw - 36px), calc(100vw - 48px)",
 }: PlaceholderImageProps) {
   return (
     <div

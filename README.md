@@ -1,6 +1,6 @@
 # Amit Rajegaonkar - Portfolio
 
-Personal portfolio for **Amit Rajegaonkar**, an embedded hardware & IoT engineer.
+Personal portfolio for **Amit Rajegaonkar**, a final-year Computer Science student focused on backend development, applied AI, and product engineering.
 Dark, technical builder aesthetic with a lime accent - hero, animated stats, a
 git-branch experience timeline, project case studies with an image/video
 lightbox, skills, about, and contact.
@@ -42,7 +42,7 @@ app/
   sitemap.ts / robots.ts    # SEO
 components/                 # Section + UI components (hero, stats, experience, ...)
 lib/projects.ts            # Single source of truth for all project data
-public/imgs/               # Project images (only numbered files are tracked in git)
+public/imgs/               # Project images (numbered project files and gallery photos are tracked in git)
 public/Amit_Rajegaonkar_Resume.pdf
 ```
 
@@ -72,5 +72,5 @@ This is a zero-config Next.js app - Vercel detects everything automatically.
 5. Click **Deploy**.
 
 Every push to `main` triggers an automatic production deploy; pull requests get
-preview deployments. The five project pages are statically generated at build
+preview deployments. The six project pages are statically generated at build
 time (SSG) and the home page is static, so the site is fully CDN-cached.

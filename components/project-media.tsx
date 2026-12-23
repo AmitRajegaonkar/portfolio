@@ -19,10 +19,14 @@ type Lightbox = { items: LightboxItem[]; index: number };
 
 export function ProjectMedia({
   images,
+  descriptions,
+  containImages,
   videos,
   title,
 }: {
   images: string[];
+  descriptions?: string[];
+  containImages?: boolean;
   videos?: string[];
   title: string;
 }) {
@@ -61,7 +65,7 @@ export function ProjectMedia({
   const imageItems: LightboxItem[] = images.map((src, i) => ({
     type: "image",
     src,
-    alt: i === 0 ? `${title} — main image` : `${title} — detail ${i}`,
+    alt: descriptions?.[i] ?? (i === 0 ? `${title} — main image` : `${title} — detail ${i}`),
   }));
   const videoItems: LightboxItem[] = (videos ?? []).map((url, i) => ({
     type: "video",
@@ -88,23 +92,26 @@ export function ProjectMedia({
       {hero ? (
         <ImageTile
           src={hero}
-          alt={`${title} — main image`}
+          alt={descriptions?.[0] ?? `${title} — main image`}
           label={title}
           priority
-          className="aspect-[16/9] w-full"
+          contain={containImages}
+          className="aspect-video w-full"
           onClick={() => openImage(0)}
         />
       ) : null}
 
       {visibleRest.length > 0 ? (
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className={`mt-4 grid gap-4 ${rest.length > 1 ? "sm:grid-cols-2" : ""}`}>
           {visibleRest.map((img, i) => (
             <ImageTile
               key={img}
               src={img}
-              alt={`${title} — detail ${i + 1}`}
+              alt={descriptions?.[i + 1] ?? `${title} — detail ${i + 1}`}
               label={`${title} · ${i + 2}`}
-              className="aspect-[4/3] w-full"
+              wide={rest.length === 1}
+              contain={containImages || rest.length === 1}
+              className={rest.length === 1 ? "aspect-video w-full" : "aspect-[4/3] w-full"}
               onClick={() => openImage(i + 1)}
             />
           ))}
@@ -165,7 +172,7 @@ export function ProjectMedia({
             className="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm md:p-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.14 } }}
             transition={{ duration: 0.2 }}
             onClick={close}
           >
@@ -211,12 +218,11 @@ export function ProjectMedia({
             ) : null}
 
             <motion.div
-              key={lightbox.index}
               className="relative w-full max-w-5xl"
-              initial={{ scale: 0.92, opacity: 0, y: 10 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.96, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 260, damping: 26 }}
+              initial={{ scale: 0.975, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.985, opacity: 0, transition: { duration: 0.14 } }}
+              transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
               {active.type === "image" ? (
@@ -228,6 +234,7 @@ export function ProjectMedia({
                 />
               ) : (
                 <VideoEmbed
+                  key={active.url}
                   url={active.url}
                   title={active.title}
                   autoPlay
@@ -252,6 +259,8 @@ function ImageTile({
   label,
   className,
   priority,
+  wide,
+  contain,
   onClick,
 }: {
   src: string;
@@ -259,6 +268,8 @@ function ImageTile({
   label: string;
   className?: string;
   priority?: boolean;
+  wide?: boolean;
+  contain?: boolean;
   onClick: () => void;
 }) {
   return (
@@ -274,9 +285,9 @@ function ImageTile({
         fill
         placeholder="blur"
         blurDataURL={BLUR}
-        sizes="(max-width: 768px) 100vw, 50vw"
+        sizes={priority || wide ? "(max-width: 1024px) 100vw, 976px" : "(min-width: 1024px) 480px, (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)"}
         priority={priority}
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
+        className={contain ? "object-contain" : "object-cover media-zoom"}
       />
       <span className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/15" />
     </button>
@@ -305,15 +316,15 @@ function VideoTile({
           src={poster}
           alt={label}
           fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(min-width: 1024px) 480px, (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)"
+          className="object-cover media-zoom"
         />
       ) : (
         <div className="absolute inset-0 grid-bg" />
       )}
       <span className="absolute inset-0 bg-black/30 transition-colors duration-300 group-hover:bg-black/15" />
       <span className="absolute inset-0 flex items-center justify-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full border border-accent/60 bg-background/70 text-accent backdrop-blur transition-transform duration-300 group-hover:scale-110">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full border border-accent/60 bg-background/70 text-accent backdrop-blur media-zoom">
           <Play className="ml-1 h-7 w-7 fill-accent" />
         </span>
       </span>

@@ -1,4 +1,4 @@
-import { Mail, Linkedin, Github } from "lucide-react";
+import { Mail, Linkedin, Github, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 
@@ -9,25 +9,23 @@ export function Contact() {
         <Reveal>
           <p className="font-mono text-sm text-muted-foreground">{"// contact"}</p>
           <h2 className="mx-auto mt-4 max-w-3xl font-heading text-4xl font-bold tracking-tight md:text-6xl">
-            Building something hard?
+            Let&apos;s build something.
           </h2>
-          <p className="mt-3 font-heading text-3xl font-bold text-accent md:text-4xl">
-            Let&apos;s talk.
-          </p>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
-            If you&apos;re a founder or engineer at a hardware startup and need
-            someone who ships from day one — reach out.
+            Have a problem involving AI, backend systems or software? Have an idea you
+            want to bring to life? Reach out. I&apos;d love to hear about it and see how
+            I can help.
           </p>
 
           {/* Email as plain, copyable text */}
           <a
             href="mailto:amitrajegaonkar@gmail.com"
-            className="mt-8 inline-block select-all font-mono text-lg text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline md:text-xl"
+            className="mt-8 inline-block select-all font-mono text-sm sm:text-lg text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline md:text-xl"
           >
             amitrajegaonkar@gmail.com
           </a>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:[&_a]:px-5 md:[&_a]:px-8">
             <Button asChild size="lg">
               <a href="mailto:amitrajegaonkar@gmail.com">
                 <Mail className="h-4 w-4" />
@@ -36,7 +34,18 @@ export function Contact() {
             </Button>
             <Button asChild size="lg" variant="ghost">
               <a
-                href="https://www.linkedin.com/in/amitrajegaonkar"
+                href="https://wa.me/917350911139"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp at +91 73509 11139"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="ghost">
+              <a
+                href="https://www.linkedin.com/in/amitrajegaonkar/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -46,7 +55,7 @@ export function Contact() {
             </Button>
             <Button asChild size="lg" variant="ghost">
               <a
-                href="https://github.com/amitrajegaonkar"
+                href="https://github.com/AmitRajegaonkar"
                 target="_blank"
                 rel="noopener noreferrer"
               >
