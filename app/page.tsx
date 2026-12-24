@@ -32,14 +32,14 @@ export default function Home() {
           </Reveal>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {projects.slice(0, 2).map((project, i) => (
+            {[projects[0], projects[2]].map((project, i) => (
               <ProjectCard key={project.slug} project={project} index={i} />
             ))}
           </div>
 
           <div className="relative mt-6">
             <div className="grid grid-cols-2 gap-3 overflow-hidden [mask-image:linear-gradient(to_bottom,black_35%,transparent_100%)] md:gap-6">
-              {projects.slice(2, 4).map((project) => (
+              {[projects[3], projects[1]].map((project) => (
                 <a key={project.slug} href={`/projects/${project.slug}`} className="project-card overflow-hidden rounded-lg border border-border bg-card focus-visible:-outline-offset-4">
                   <h3 className="px-3 py-3 font-heading text-sm font-semibold md:px-6 md:text-xl">{project.title}</h3>
                   <PlaceholderImage src={project.images[0]} alt={project.imageDescriptions?.[0] ?? project.title} sizes="(min-width: 1200px) 564px, calc(50vw - 30px)" className="h-24 rounded-none border-0 md:h-48 [&_img]:object-top" />

@@ -7,7 +7,7 @@ export function About() {
         <h2 className="font-mono text-sm text-accent">{"// about · TL;DR"}</h2>
         <div className="max-w-2xl space-y-2 text-base leading-relaxed text-muted-foreground md:text-lg">
           <p>
-            I build software, explore applied AI, and create products that solve real problems. I also run Amarklab, where I work across software, hardware design, prototyping — taking ideas from the first line of code to products in people&apos;s hands.
+            I build software, explore applied AI, and create backend and desktop products that solve real problems. I also run Amarklab — taking ideas from the first line of code to products in people&apos;s hands.
           </p>
         </div>
       </Reveal>

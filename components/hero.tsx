@@ -29,9 +29,9 @@ export function Hero() {
 
           <div className="mt-5 sm:mt-8 max-w-2xl">
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              I build practical software, from local-first voice tools to applications
-              that bring AI into everyday workflows. I also founded Amarklab, where I
-              took Bloky from a circuit board to 30+ paid orders.
+              I build practical software, from local-first voice tools and Python
+              backends to applications that bring AI into everyday workflows. I also
+              founded Amarklab, where I shipped Bloky to 30+ paid orders.
             </p>
           </div>
 

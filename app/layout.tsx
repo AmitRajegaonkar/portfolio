@@ -38,22 +38,28 @@ const siteUrl =
 
 const title = "Amit Rajegaonkar — AI Software Engineer";
 const description =
-  "Mumbai-based AI software engineer and founder of Amarklab. Explore my work in Python backend development, system design, local AI and product engineering.";
+  "Mumbai-based AI software engineer and founder of Amarklab. Explore my work in Python backend development, applied AI, system design, and software engineering.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
+  alternates: {
+    canonical: siteUrl,
+  },
   keywords: [
     "Amit Rajegaonkar",
+    "AI software engineer",
+    "backend engineering",
     "backend development",
     "system design",
     "Python",
+    "FastAPI",
     "local AI",
     "applied AI",
+    "LLM",
     "computer vision",
     "product engineering",
-    "IoT",
   ],
   authors: [{ name: "Amit Rajegaonkar" }],
   openGraph: {

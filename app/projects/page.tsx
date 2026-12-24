@@ -7,7 +7,7 @@ import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "All projects — Amit Rajegaonkar",
-  description: "Explore my software, AI and hardware projects.",
+  description: "Explore my software, applied AI and backend projects.",
 };
 
 export default function ProjectsPage() {
